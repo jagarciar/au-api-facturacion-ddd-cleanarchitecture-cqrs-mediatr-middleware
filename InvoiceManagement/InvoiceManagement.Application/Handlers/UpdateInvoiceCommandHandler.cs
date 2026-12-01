@@ -32,7 +32,18 @@ namespace InvoiceManagement.Application.Handlers
             {
                 throw new ExceptionApplication($"Invoice with Id {request.Id} not found.");
             }
-            invoice.Update(new InvoiceCustomer("Jeyson Garcia","COP"),request.CustomerId, request.IssueDate, request.DueDate, _mapper.Map<List<InvoiceLine>>(request.InvoiceLines));
+
+            var customerInfo = await _customerService.GetByIdAsync(request.CustomerId, cancellationToken);
+            if (customerInfo is null)
+            {
+                throw new ExceptionApplication("Customer not found.");
+            }
+
+            var invoiceCustomer = new InvoiceCustomer(
+                customerInfo.Name,
+                customerInfo.TaxIdentificationNumber);
+
+            invoice.Update(invoiceCustomer,request.CustomerId, request.IssueDate, request.DueDate, _mapper.Map<List<InvoiceLine>>(request.InvoiceLines));
             await _invoiceRepository.UpdateAsync(invoice, cancellationToken);
             return _mapper.Map<InvoiceResponse>(invoice);
         } 
