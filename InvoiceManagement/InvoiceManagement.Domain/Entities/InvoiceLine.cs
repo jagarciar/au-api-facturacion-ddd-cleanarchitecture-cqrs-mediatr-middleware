@@ -7,6 +7,7 @@ namespace InvoiceManagement.Domain.Entities
 {
     public class InvoiceLine : Base
     {
+        public Guid InvoiceId { get; private set; }
         public string Description { get; private set; }
         public decimal Quantity { get; private set; }
         public decimal UnitPrice { get; private set; }

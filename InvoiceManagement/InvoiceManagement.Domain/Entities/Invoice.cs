@@ -30,6 +30,10 @@ namespace InvoiceManagement.Domain.Entities
 
         public void AddInvoiceLine(InvoiceLine invoiceLine)
         {
+            if(invoiceLine is null)
+            {
+                throw new ExceptionDomain("Invoice line cannot be null.");
+            }
             if (this.Status == InvoiceStatus.Paid || this.Status == InvoiceStatus.Cancelled || this.Status == InvoiceStatus.Issued)
             {
                 throw new ExceptionDomain("Cannot add invoice lines to an invoice that is already paid, cancelled, or issued.");
@@ -96,6 +100,10 @@ namespace InvoiceManagement.Domain.Entities
 
         public void RemoveInvoiceLine(InvoiceLine invoiceLine)
         {
+            if(invoiceLine is null)
+            {
+                throw new ExceptionDomain("Invoice line cannot be null.");
+            }
             if (this.Status == InvoiceStatus.Paid || this.Status == InvoiceStatus.Cancelled || this.Status == InvoiceStatus.Issued)
             {
                 throw new ExceptionDomain("Cannot remove invoice lines from an invoice that is already paid, cancelled, or issued.");
@@ -130,6 +138,10 @@ namespace InvoiceManagement.Domain.Entities
             if(!Enum.IsDefined(typeof(InvoiceStatus), status))
             {
                 throw new ExceptionDomain("Invalid invoice status.");
+            }
+            if(invoiceLines is null)
+            {
+                throw new ExceptionDomain("Invoice lines cannot be null.");
             }
             if (invoiceLines.Count == 0)
             {
