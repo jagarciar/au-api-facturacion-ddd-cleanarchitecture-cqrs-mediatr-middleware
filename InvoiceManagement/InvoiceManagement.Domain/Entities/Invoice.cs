@@ -125,6 +125,25 @@ namespace InvoiceManagement.Domain.Entities
             DueDate = dueDate;
         }
 
+        public void UpdateInvoiceLine(
+                Guid invoiceLineId,
+                string description,
+                decimal quantity,
+                decimal unitPrice,
+                decimal taxRate)
+        {
+            if(this.Status == InvoiceStatus.Paid || this.Status == InvoiceStatus.Cancelled || this.Status == InvoiceStatus.Issued)
+            {
+                throw new ExceptionDomain("Cannot update invoice lines of an invoice that is already paid, cancelled, or issued.");
+            }
+            var invoiceLine = _InvoiceLines.FirstOrDefault(il => il.Id == invoiceLineId);
+            if(invoiceLine is null)
+            {
+                throw new ExceptionDomain("Invoice line not found.");
+            }
+            invoiceLine.Update(description, quantity, unitPrice, taxRate);
+        }
+
         private void Validate(InvoiceCustomer customer, Guid customerId, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status, List<InvoiceLine> invoiceLines)
         {
             if(customer is null)

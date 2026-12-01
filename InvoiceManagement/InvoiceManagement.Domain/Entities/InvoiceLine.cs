@@ -17,6 +17,28 @@ namespace InvoiceManagement.Domain.Entities
 
         public InvoiceLine(string description, decimal quantity, decimal unitPrice, decimal taxRate)
         {
+            Validate(description, quantity, unitPrice, taxRate);
+            Description = description.Trim();
+            Quantity = quantity;
+            UnitPrice = unitPrice;
+            TaxRate = taxRate;
+        }
+
+        public void Update(
+            string description,
+            decimal quantity,
+            decimal unitPrice,
+            decimal taxRate)
+        {
+            Validate(description, quantity, unitPrice, taxRate);
+            Description = description.Trim();
+            Quantity = quantity;
+            UnitPrice = unitPrice;
+            TaxRate = taxRate;
+        }
+
+        private void Validate(string description, decimal quantity, decimal unitPrice, decimal taxRate)
+        {
             if (string.IsNullOrWhiteSpace(description))
             {
                 throw new ExceptionDomain("Description cannot be null or empty.");
@@ -33,10 +55,6 @@ namespace InvoiceManagement.Domain.Entities
             {
                 throw new ExceptionDomain("Tax rate must be between 0 and 100.");
             }
-            Description = description.Trim();
-            Quantity = quantity;
-            UnitPrice = unitPrice;
-            TaxRate = taxRate;
         }
     }
 }
