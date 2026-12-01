@@ -1,4 +1,5 @@
-﻿using InvoiceManagement.Domain.Exceptions;
+﻿using InvoiceManagement.Domain.Enums;
+using InvoiceManagement.Domain.Exceptions;
 using InvoiceManagement.Domain.ValueObjects;
 using System;
 using System.Collections.Generic;
@@ -19,11 +20,11 @@ namespace InvoiceManagement.Domain.Entities
 
         public Invoice(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
         {
-            _InvoiceLines.AddRange(invoiceLines);
-            Validate(customer, issueDate, dueDate, InvoiceStatus.Draft);
+            Validate(customer, issueDate, dueDate, InvoiceStatus.Draft, invoiceLines);
             Customer = customer;
             IssueDate = issueDate;
             DueDate = dueDate;
+            _InvoiceLines.AddRange(invoiceLines);
             Status = InvoiceStatus.Draft;
         }
 
@@ -52,7 +53,7 @@ namespace InvoiceManagement.Domain.Entities
             {
                 subTotal += line.Quantity * line.UnitPrice;
             }
-            return subTotal;
+            return Math.Round(subTotal, 2, MidpointRounding.AwayFromZero); ;
         }
 
         public decimal CalculateTaxAmount()
@@ -62,21 +63,35 @@ namespace InvoiceManagement.Domain.Entities
             {
                 taxAmount += (line.Quantity * line.UnitPrice) * (line.TaxRate / 100);
             }
-            return taxAmount;
+            return Math.Round(taxAmount, 2, MidpointRounding.AwayFromZero); ;
         }
 
         public decimal CalculateTotalAmount()
         {
-            return this.CalculateSubTotal() + this.CalculateTaxAmount();
+            decimal total = this.CalculateSubTotal() + this.CalculateTaxAmount();
+            return Math.Round(total, 2, MidpointRounding.AwayFromZero);
         }
 
-        public void Issued()
+        public void Issue()
         {
             if (this.Status != InvoiceStatus.Draft)
             {
                 throw new ExceptionDomain("Only draft invoices can be issued.");
             }
+            if(_InvoiceLines.Count == 0)
+            {
+                throw new ExceptionDomain("Cannot issue an invoice without any invoice lines.");
+            }
             this.Status = InvoiceStatus.Issued;
+        }
+
+        public void Pay()
+        {
+            if (this.Status != InvoiceStatus.Issued)
+            {
+                throw new ExceptionDomain("Only issued invoices can be paid.");
+            }
+            this.Status = InvoiceStatus.Paid;
         }
 
         public void RemoveInvoiceLine(InvoiceLine invoiceLine)
@@ -93,16 +108,16 @@ namespace InvoiceManagement.Domain.Entities
             if(this.Status == InvoiceStatus.Paid || this.Status == InvoiceStatus.Cancelled || this.Status == InvoiceStatus.Issued)
             {
                 throw new ExceptionDomain("Cannot update an invoice that is already paid, cancelled, or issued.");
-            }
+            } 
+            Validate(customer, issueDate, dueDate, this.Status, invoiceLines);
             _InvoiceLines.Clear();
             _InvoiceLines.AddRange(invoiceLines);
-            Validate(customer, issueDate, dueDate, this.Status);
             Customer = customer;
             IssueDate = issueDate;
             DueDate = dueDate;
         }
 
-        private void Validate(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status)
+        private void Validate(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status, List<InvoiceLine> invoiceLines)
         {
             if(customer is null)
             {
@@ -116,7 +131,7 @@ namespace InvoiceManagement.Domain.Entities
             {
                 throw new ExceptionDomain("Invalid invoice status.");
             }
-            if (_InvoiceLines.Count == 0)
+            if (invoiceLines.Count == 0)
             {
                 throw new ExceptionDomain("Invoice must have at least one line.");
             }

@@ -1,4 +1,4 @@
-﻿namespace InvoiceManagement.Domain.ValueObjects
+﻿namespace InvoiceManagement.Domain.Enums
 {
     public enum InvoiceStatus
     {
