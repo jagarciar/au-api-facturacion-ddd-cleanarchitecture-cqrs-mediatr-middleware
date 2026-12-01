@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="InvoiceManagement.API/InvoiceManagement.API.csproj" Id="3d191374-049d-47a5-a292-58c77e52ca39" />
   <Project Path="InvoiceManagement.Application/InvoiceManagement.Application.csproj" />
   <Project Path="InvoiceManagement.Domain/InvoiceManagement.Domain.csproj" />
   <Project Path="InvoiceManagement.Infraestructure/InvoiceManagement.Infraestructure.csproj" Id="f4d9b1ee-ec64-41fa-9bd9-653193089eb8" />
