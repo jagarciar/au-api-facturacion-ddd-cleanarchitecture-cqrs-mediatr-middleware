@@ -117,6 +117,8 @@ namespace InvoiceManagement.Domain.Entities
                 throw new ExceptionDomain("Cannot update an invoice that is already paid, cancelled, or issued.");
             } 
             Validate(customer, customerId, issueDate, dueDate, this.Status, invoiceLines);
+            _InvoiceLines.Clear();
+            _InvoiceLines.AddRange(invoiceLines);
             CustomerId = customerId;
             Customer = customer;
             IssueDate = issueDate;
@@ -160,12 +162,12 @@ namespace InvoiceManagement.Domain.Entities
             {
                 throw new ExceptionDomain("Invalid invoice status.");
             }
-            if(status != InvoiceStatus.Draft)
+            if (invoiceLines is null)
             {
-                if (invoiceLines is null)
-                {
-                    throw new ExceptionDomain("Invoice lines cannot be null.");
-                }
+                throw new ExceptionDomain("Invoice lines cannot be null.");
+            }
+            if (status != InvoiceStatus.Draft)
+            {
                 if (invoiceLines.Count == 0)
                 {
                     throw new ExceptionDomain("Invoice must have at least one line.");
