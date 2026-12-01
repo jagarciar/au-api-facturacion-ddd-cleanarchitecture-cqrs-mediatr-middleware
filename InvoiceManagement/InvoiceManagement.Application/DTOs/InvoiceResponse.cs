@@ -5,7 +5,8 @@ namespace InvoiceManagement.Application.DTOs
     public class InvoiceResponse
     {
         public Guid Id { get; set; }
-        public CustomerResponse Customer { get; set; }
+        public string CustomerName { get; set; }
+        public string CustomerTaxIdentificationNumber { get; set; }
         public DateOnly IssueDate { get; set; }
         public DateOnly DueDate { get; set; }
         public decimal TotalAmount { get; set; }

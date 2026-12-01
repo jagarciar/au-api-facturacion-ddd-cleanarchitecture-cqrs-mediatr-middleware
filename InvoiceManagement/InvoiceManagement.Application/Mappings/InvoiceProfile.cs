@@ -10,14 +10,14 @@ namespace InvoiceManagement.Application.Mappings
     {
         public InvoiceProfile()
         {
-            CreateMap<InvoiceManagement.Domain.Entities.Customer, DTOs.CustomerResponse>();
             CreateMap<InvoiceManagement.Domain.Entities.InvoiceLine, DTOs.InvoiceLineResponse>();
             CreateMap<InvoiceManagement.Domain.Entities.Invoice, DTOs.InvoiceResponse>()
-                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => src.Customer))
+                .ForMember(dest => dest.CustomerName, opt => opt.MapFrom(src => src.Customer.Name))
+                .ForMember(dest => dest.CustomerTaxIdentificationNumber, opt => opt.MapFrom(src => src.Customer.TaxIdentificationNumber))
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
         
             CreateMap<CreateInvoiceCommand, InvoiceManagement.Domain.Entities.Invoice>()
-                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.Entities.Customer(src.CustomerName, src.CustomerTaxIdentificationNumber)))
+                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer(src.CustomerName, src.CustomerTaxIdentificationNumber)))
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
         
             CreateMap<CreateInvoiceLineCommand, InvoiceManagement.Domain.Entities.InvoiceLine>();
@@ -25,7 +25,7 @@ namespace InvoiceManagement.Application.Mappings
             CreateMap<AddInvoiceLineCommand, InvoiceManagement.Domain.Entities.InvoiceLine>();
 
             CreateMap<UpdateInvoiceCommand, InvoiceManagement.Domain.Entities.Invoice>()
-                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.Entities.Customer(src.CustomerName, src.CustomerTaxIdentificationNumber)))
+                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer(src.CustomerName, src.CustomerTaxIdentificationNumber)))
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
         }
     }

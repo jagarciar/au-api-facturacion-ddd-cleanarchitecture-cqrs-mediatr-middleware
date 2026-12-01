@@ -3,16 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace InvoiceManagement.Domain.Entities
+namespace InvoiceManagement.Domain.ValueObjects
 {
-    public class Customer : Base
+    public record InvoiceCustomer
     {
-        public string Name { get; private set; }
-        public string TaxIdentificationNumber { get; private set; }
-        
-        private Customer() { } // Private constructor for EF Core
+        public string Name { get; }
+        public string TaxIdentificationNumber { get; }
 
-        public Customer(string name, string taxIdentificationNumber)
+        public InvoiceCustomer(string name, string taxIdentificationNumber)
         {
             if (string.IsNullOrWhiteSpace(name))
             {

@@ -1,10 +1,11 @@
 ﻿using InvoiceManagement.Application.DTOs;
+using InvoiceManagement.Domain.Enums;
 using MediatR;
 
 namespace InvoiceManagement.Application.Queries
 {
     public record GetInvoicesByStatusQuery
     (
-        string Status
+        InvoiceStatus Status
     ) : IRequest<List<InvoiceResponse>>;    
 }
