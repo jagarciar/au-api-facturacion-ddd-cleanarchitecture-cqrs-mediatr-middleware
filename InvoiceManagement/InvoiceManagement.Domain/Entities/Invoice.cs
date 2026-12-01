@@ -1,15 +1,11 @@
 ﻿using InvoiceManagement.Domain.Enums;
 using InvoiceManagement.Domain.Exceptions;
-using InvoiceManagement.Domain.ValueObjects;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace InvoiceManagement.Domain.Entities
 {
     public class Invoice : Base
     {
-        public InvoiceCustomer Customer { get; private set; }
+        public Customer Customer { get; private set; }
         public DateOnly IssueDate { get; private set; } 
         public DateOnly DueDate { get; private set; }
         public InvoiceStatus Status { get; private set; }
@@ -18,7 +14,7 @@ namespace InvoiceManagement.Domain.Entities
 
         private Invoice() { } // Private constructor for EF Core
 
-        public Invoice(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
+        public Invoice(Customer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
         {
             Validate(customer, issueDate, dueDate, InvoiceStatus.Draft, invoiceLines);
             Customer = customer;
@@ -111,7 +107,7 @@ namespace InvoiceManagement.Domain.Entities
             _InvoiceLines.Remove(invoiceLine);
         }
 
-        public void Update(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
+        public void Update(Customer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
         {
             if(this.Status == InvoiceStatus.Paid || this.Status == InvoiceStatus.Cancelled || this.Status == InvoiceStatus.Issued)
             {
@@ -125,7 +121,7 @@ namespace InvoiceManagement.Domain.Entities
             DueDate = dueDate;
         }
 
-        private void Validate(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status, List<InvoiceLine> invoiceLines)
+        private void Validate(Customer customer, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status, List<InvoiceLine> invoiceLines)
         {
             if(customer is null)
             {
