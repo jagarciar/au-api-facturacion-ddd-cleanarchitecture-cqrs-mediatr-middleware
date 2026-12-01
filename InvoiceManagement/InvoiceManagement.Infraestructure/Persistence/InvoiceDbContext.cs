@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using InvoiceManagement.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -28,6 +29,14 @@ namespace InvoiceManagement.Infraestructure.Persistence
                       .HasForeignKey(il => il.InvoiceId);
 
                 entity.Navigation(i => i.InvoiceLines).AutoInclude();
+            });
+
+            modelBuilder.Entity<InvoiceLine>(invoiceLine =>
+            {
+                invoiceLine.Property(il => il.Description);
+                invoiceLine.Property(il => il.Quantity);
+                invoiceLine.Property(il => il.UnitPrice);
+                invoiceLine.Property(il => il.TaxRate);
             });
         }
     }
