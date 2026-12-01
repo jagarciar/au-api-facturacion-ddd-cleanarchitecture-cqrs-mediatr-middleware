@@ -24,7 +24,7 @@ namespace InvoiceManagement.Domain.Entities
             TaxRate = taxRate;
         }
 
-        public void Update(
+        internal void Update(
             string description,
             decimal quantity,
             decimal unitPrice,
