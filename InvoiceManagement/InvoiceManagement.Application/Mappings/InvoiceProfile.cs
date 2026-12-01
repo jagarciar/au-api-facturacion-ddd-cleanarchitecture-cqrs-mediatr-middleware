@@ -17,7 +17,7 @@ namespace InvoiceManagement.Application.Mappings
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
         
             CreateMap<CreateInvoiceCommand, InvoiceManagement.Domain.Entities.Invoice>()
-                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer(src.CustomerName, src.CustomerTaxIdentificationNumber)))
+                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer("Jeyson Garcia","COP")))
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
         
             CreateMap<CreateInvoiceLineCommand, InvoiceManagement.Domain.Entities.InvoiceLine>();
@@ -25,7 +25,7 @@ namespace InvoiceManagement.Application.Mappings
             CreateMap<AddInvoiceLineCommand, InvoiceManagement.Domain.Entities.InvoiceLine>();
 
             CreateMap<UpdateInvoiceCommand, InvoiceManagement.Domain.Entities.Invoice>()
-                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer(src.CustomerName, src.CustomerTaxIdentificationNumber)))
+                .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer("Jeyson Garcia","COP")))
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
         }
     }

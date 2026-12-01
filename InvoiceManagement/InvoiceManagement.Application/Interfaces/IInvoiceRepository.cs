@@ -7,11 +7,11 @@ namespace InvoiceManagement.Application.Interfaces
 {
     public interface IInvoiceRepository
     {
-        Task<Invoice> GetByIdAsync(Guid id);
-        Task<List<Invoice>> GetByCustomerIdAsync(Guid customerId);
-        Task<Invoice> AddAsync(Invoice invoice);
-        Task<Invoice> UpdateAsync(Invoice invoice); 
-        Task<bool> DeleteAsync(Guid id);
-        Task<List<Invoice>> GetAllAsync();
+        Task<Invoice> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+        Task<List<Invoice>> GetByCustomerIdAsync(Guid customerId, CancellationToken cancellationToken);
+        Task<Invoice> AddAsync(Invoice invoice, CancellationToken cancellationToken);
+        Task<Invoice> UpdateAsync(Invoice invoice, CancellationToken cancellationToken); 
+        Task<bool> DeleteAsync(Invoice invoice, CancellationToken cancellationToken);
+        Task<List<Invoice>> GetAllAsync(CancellationToken cancellationToken);
     }
 }

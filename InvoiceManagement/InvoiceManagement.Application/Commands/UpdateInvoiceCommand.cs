@@ -9,8 +9,7 @@ namespace InvoiceManagement.Application.Commands
     public record UpdateInvoiceCommand
     (
         Guid Id,
-        string CustomerName,
-        string CustomerTaxIdentificationNumber,
+        Guid CustomerId,
         DateOnly IssueDate,
         DateOnly DueDate,
         List<UpdateInvoiceLineCommand> InvoiceLines
