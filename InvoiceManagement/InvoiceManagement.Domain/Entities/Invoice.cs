@@ -16,12 +16,13 @@ namespace InvoiceManagement.Domain.Entities
 
         private Invoice() { } // Private constructor for EF Core
 
-        public Invoice(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
+        public Invoice(InvoiceCustomer customer, Guid customerId, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
         {
             Validate(customer, issueDate, dueDate, InvoiceStatus.Draft, invoiceLines);
             Customer = customer;
             IssueDate = issueDate;
             DueDate = dueDate;
+            CustomerId = customerId;
             _InvoiceLines.AddRange(invoiceLines);
             Status = InvoiceStatus.Draft;
         }
@@ -109,7 +110,7 @@ namespace InvoiceManagement.Domain.Entities
             _InvoiceLines.Remove(invoiceLine);
         }
 
-        public void Update(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
+        public void Update(InvoiceCustomer customer, Guid customerId, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
         {
             if(this.Status == InvoiceStatus.Paid || this.Status == InvoiceStatus.Cancelled || this.Status == InvoiceStatus.Issued)
             {
@@ -118,6 +119,7 @@ namespace InvoiceManagement.Domain.Entities
             Validate(customer, issueDate, dueDate, this.Status, invoiceLines);
             _InvoiceLines.Clear();
             _InvoiceLines.AddRange(invoiceLines);
+            CustomerId = customerId;
             Customer = customer;
             IssueDate = issueDate;
             DueDate = dueDate;
