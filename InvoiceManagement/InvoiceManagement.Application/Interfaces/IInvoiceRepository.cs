@@ -8,7 +8,7 @@ namespace InvoiceManagement.Application.Interfaces
 {
     public interface IInvoiceRepository
     {
-        Task<Invoice> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+        Task<Invoice?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
         Task<List<Invoice>> GetByCustomerIdAsync(Guid customerId, CancellationToken cancellationToken);
         Task<List<Invoice>> GetByStatusAsync(InvoiceStatus status, CancellationToken cancellationToken);
         Task<Invoice> AddAsync(Invoice invoice, CancellationToken cancellationToken);
