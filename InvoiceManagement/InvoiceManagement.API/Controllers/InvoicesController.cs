@@ -116,5 +116,18 @@ namespace InvoiceManagement.API.Controllers
             return Ok(invoice);
         }
 
+        [HttpDelete("{id}/lines/{lineId}")]
+        public async Task<IActionResult> RemoveInvoiceLine(
+    Guid id,
+    Guid lineId)
+        {
+            var command = new Application.Commands.RemoveInvoiceLineCommand(
+                id,
+                lineId);
+
+            await _mediator.Send(command);
+
+            return NoContent();
+        }
     }
 }

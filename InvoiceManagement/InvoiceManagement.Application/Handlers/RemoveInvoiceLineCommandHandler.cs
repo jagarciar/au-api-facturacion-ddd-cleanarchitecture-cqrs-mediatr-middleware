@@ -12,12 +12,10 @@ namespace InvoiceManagement.Application.Handlers
     public class RemoveInvoiceLineCommandHandler : IRequestHandler<RemoveInvoiceLineCommand, bool>
     {
         private readonly IInvoiceRepository _invoiceRepository;
-        private readonly IMapper _mapper;
 
-        public RemoveInvoiceLineCommandHandler(IInvoiceRepository invoiceRepository, IMapper mapper)
+        public RemoveInvoiceLineCommandHandler(IInvoiceRepository invoiceRepository)
         {
             _invoiceRepository = invoiceRepository;
-            _mapper = mapper;
         }
 
         public async Task<bool> Handle(RemoveInvoiceLineCommand request, CancellationToken cancellationToken)
