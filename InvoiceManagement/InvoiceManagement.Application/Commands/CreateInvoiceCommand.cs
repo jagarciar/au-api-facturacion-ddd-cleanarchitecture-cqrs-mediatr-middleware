@@ -5,8 +5,7 @@ namespace InvoiceManagement.Application.Commands
 {
     public record CreateInvoiceCommand
     (
-        string CustomerName,
-        string CustomerTaxIdentificationNumber,
+        Guid CustomerId,
         DateOnly IssueDate,
         DateOnly DueDate,
         List<CreateInvoiceLineCommand> InvoiceLines

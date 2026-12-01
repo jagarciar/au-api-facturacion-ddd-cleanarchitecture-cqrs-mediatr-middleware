@@ -18,7 +18,7 @@ namespace InvoiceManagement.Domain.Entities
 
         public Invoice(InvoiceCustomer customer, Guid customerId, DateOnly issueDate, DateOnly dueDate, List<InvoiceLine> invoiceLines)
         {
-            Validate(customer, issueDate, dueDate, InvoiceStatus.Draft, invoiceLines);
+            Validate(customer, customerId, issueDate, dueDate, InvoiceStatus.Draft, invoiceLines);
             Customer = customer;
             IssueDate = issueDate;
             DueDate = dueDate;
@@ -116,7 +116,7 @@ namespace InvoiceManagement.Domain.Entities
             {
                 throw new ExceptionDomain("Cannot update an invoice that is already paid, cancelled, or issued.");
             } 
-            Validate(customer, issueDate, dueDate, this.Status, invoiceLines);
+            Validate(customer, customerId, issueDate, dueDate, this.Status, invoiceLines);
             _InvoiceLines.Clear();
             _InvoiceLines.AddRange(invoiceLines);
             CustomerId = customerId;
@@ -125,11 +125,15 @@ namespace InvoiceManagement.Domain.Entities
             DueDate = dueDate;
         }
 
-        private void Validate(InvoiceCustomer customer, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status, List<InvoiceLine> invoiceLines)
+        private void Validate(InvoiceCustomer customer, Guid customerId, DateOnly issueDate, DateOnly dueDate, InvoiceStatus status, List<InvoiceLine> invoiceLines)
         {
             if(customer is null)
             {
                 throw new ExceptionDomain("Customer cannot be null.");
+            }
+            if(customerId == Guid.Empty)
+            {
+                throw new ExceptionDomain("Customer ID cannot be empty.");
             }
             if (dueDate < issueDate)
             {
