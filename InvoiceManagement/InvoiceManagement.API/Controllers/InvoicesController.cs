@@ -68,5 +68,53 @@ namespace InvoiceManagement.API.Controllers
             await _mediator.Send(command);
             return NoContent();
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteInvoice(Guid id)
+        {
+            var command = new Application.Commands.DeleteInvoiceCommand(id);
+            await _mediator.Send(command);
+            return NoContent();
+        }
+
+        [HttpPut("{id}/issue")]
+        public async Task<IActionResult> IssueInvoice(Guid id)
+        {
+            var command = new Application.Commands.IssueInvoiceCommand(id);
+            await _mediator.Send(command);
+            return NoContent();
+        }
+
+        [HttpGet("customer/{customerId}")]
+        public async Task<IActionResult> GetInvoiceByIdAndCustomerId( Guid customerId)
+        {
+            var query = new Application.Queries.GetInvoicesByCustomerQuery(customerId);
+            var invoice = await _mediator.Send(query);
+            if (invoice == null)
+            {
+                return NotFound();
+            }
+            return Ok(invoice);
+        }
+
+        [HttpGet("status/{status}")]
+        public async Task<IActionResult> GetInvoicesByStatus(InvoiceManagement.Domain.Enums.InvoiceStatus status)
+        {
+            var query = new Application.Queries.GetInvoicesByStatusQuery(status);
+            var invoices = await _mediator.Send(query);
+            return Ok(invoices);
+        }
+
+        [HttpPost("{id}/lines")]
+        public async Task<IActionResult> AddInvoiceLine(Guid id, [FromBody] Application.Commands.AddInvoiceLineCommand command)
+        {
+            if (id != command.InvoiceId)
+            {
+                return BadRequest("Invoice ID mismatch.");
+            }
+            var invoice = await _mediator.Send(command);
+            return Ok(invoice);
+        }
+
     }
 }

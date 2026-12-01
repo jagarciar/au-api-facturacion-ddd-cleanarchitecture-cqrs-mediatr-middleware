@@ -1,3 +1,4 @@
+using InvoiceManagement.API.Middleware;
 using InvoiceManagement.Application;
 using InvoiceManagement.Infraestructure;
 
@@ -12,7 +13,7 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure();
 
 var app = builder.Build();
-
+app.UseMiddleware<ExceptionMiddleware>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
