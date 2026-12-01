@@ -29,7 +29,7 @@ namespace InvoiceManagement.Infraestructure.Persistence
                       .HasForeignKey(il => il.InvoiceId);
 
                 entity.Navigation(i => i.InvoiceLines)
-      .HasField("_InvoiceLines")
+      .HasField("_invoiceLines")
       .UsePropertyAccessMode(PropertyAccessMode.Field).AutoInclude();
             });
 
