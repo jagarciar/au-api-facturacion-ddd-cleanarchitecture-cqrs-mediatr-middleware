@@ -15,11 +15,13 @@ namespace InvoiceManagement.Application.Handlers
     public class UpdateInvoiceCommandHandler : IRequestHandler<UpdateInvoiceCommand, InvoiceResponse>
     {
         private readonly IInvoiceRepository _invoiceRepository;
+        private readonly ICustomerService _customerService;
         private readonly IMapper _mapper;
 
-        public UpdateInvoiceCommandHandler(IInvoiceRepository invoiceRepository, IMapper mapper)
+        public UpdateInvoiceCommandHandler(IInvoiceRepository invoiceRepository, ICustomerService customerService, IMapper mapper)
         {
             _invoiceRepository = invoiceRepository;
+            _customerService = customerService;
             _mapper = mapper;
         }
 

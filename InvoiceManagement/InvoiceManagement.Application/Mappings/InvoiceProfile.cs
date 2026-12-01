@@ -27,6 +27,8 @@ namespace InvoiceManagement.Application.Mappings
             CreateMap<UpdateInvoiceCommand, InvoiceManagement.Domain.Entities.Invoice>()
                 .ForMember(dest => dest.Customer, opt => opt.MapFrom(src => new InvoiceManagement.Domain.ValueObjects.InvoiceCustomer("Jeyson Garcia","COP")))
                 .ForMember(dest => dest.InvoiceLines, opt => opt.MapFrom(src => src.InvoiceLines));
+            
+            CreateMap<UpdateInvoiceLineCommand, InvoiceManagement.Domain.Entities.InvoiceLine>();
         }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using InvoiceManagement.Application.Commands;
+using InvoiceManagement.Application.Exceptions;
 using InvoiceManagement.Application.Interfaces;
 using MediatR;
 using System;
@@ -21,7 +22,7 @@ namespace InvoiceManagement.Application.Handlers
             var invoice = await _invoiceRepository.GetByIdAsync(request.Id, cancellationToken);
             if (invoice == null)
             {
-                return false;
+                throw new ExceptionApplication($"Invoice with ID {request.Id} not found.");
             }
             await _invoiceRepository.DeleteAsync(invoice, cancellationToken);
             return true;

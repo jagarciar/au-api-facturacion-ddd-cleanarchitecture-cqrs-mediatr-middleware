@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using InvoiceManagement.Application.Commands;
 using InvoiceManagement.Application.DTOs;
+using InvoiceManagement.Application.Exceptions;
 using InvoiceManagement.Application.Interfaces;
 using MediatR;
 
@@ -22,7 +23,7 @@ namespace InvoiceManagement.Application.Handlers
             var invoice = await _invoiceRepository.GetByIdAsync(command.InvoiceId, cancellationToken);
             if (invoice == null)
             {
-                return null;
+                throw new ExceptionApplication($"Invoice with ID {command.InvoiceId} not found.");
             }
             var invoiceLine = _mapper.Map<Domain.Entities.InvoiceLine>(command);
             invoice.AddInvoiceLine(invoiceLine);
